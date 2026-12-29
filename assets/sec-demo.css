@@ -1,0 +1,68 @@
+/* Research frontispiece. Keep the publication list and print layout independent. */
+@media screen {
+  .research-hero {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+    column-gap:6%;
+    margin-bottom:32px;
+    padding-bottom:38px;
+    border-bottom:1px solid var(--ink);
+  }
+  .research-intro {align-self:end}
+  .research-intro h1 {font-size:clamp(44px,4.7vw,62px);line-height:1.03}
+  .research-intro .lead {margin:18px 0 0;font-size:clamp(21px,1.9vw,25px)}
+  .research-intro .links {margin-top:14px}
+  #papers {scroll-margin-top:24px}
+  .sec-story {align-self:start;margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+  .sec-story h2 {font-size:clamp(26px,2.55vw,34px);margin:10px 0 12px}
+  .sec-story p {margin:0;text-wrap:pretty}
+  .sec-story .sec-result {margin-top:16px;line-height:1.5}
+  .sec-result strong {color:var(--accent);font-variant-numeric:tabular-nums}
+  .sec-models:not([hidden]) {display:flex;gap:0;margin-top:18px}
+  .research-hero button {cursor:pointer;color:var(--teal);background:transparent;border:1px solid var(--teal);font:600 15px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .sec-models button {padding:10px 18px;min-height:44px}
+  .sec-models button+button {border-left:none}
+  .sec-models button:hover {background:#e0ebe6}
+  .sec-models button[aria-pressed=true],.sec-playback button {color:var(--paper);background:var(--teal)}
+  .sec-figure {grid-area:1/2/3/3;align-self:center;margin:0;min-width:0}
+  .sec-frame {position:relative;margin:6px;outline:1px solid #6b8780;outline-offset:5px;container-type:inline-size}
+  .sec-frame img {width:100%;height:auto;display:block}
+  .sec-frame canvas,.sec-frame svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .sec-place,#sec-count {font:600 17px ui-monospace,Menlo,monospace;fill:#173e3b}
+  #sec-count {fill:#fffdf5}
+  .sec-lakes {font:italic 18px Georgia,serif;letter-spacing:1px;fill:#174752}
+  .research-hero:not(.sec-ready) .sec-trace {display:none}
+  .sec-playback:not([hidden]) {display:flex;align-items:center;gap:16px;margin-top:20px}
+  .sec-playback button {display:grid;place-items:center;border-radius:50%;padding:0;width:44px;height:44px;flex:none}
+  .sec-playback button:hover {background:var(--ink)}
+  .sec-playback .pause-icon,.sec-playback .running .play-icon {display:none}
+  .sec-playback .running .pause-icon {display:block}
+  .sec-scrub {flex:1;min-width:0}
+  .sec-scrub input {display:block;width:100%;height:28px;margin:0;outline-offset:0;cursor:ew-resize;accent-color:var(--teal)}
+  .sec-scrub div {display:flex;justify-content:space-between;font-size:14px;color:var(--ink)}
+  .sec-scrub span::before {content:"";display:inline-block;width:9px;height:9px;margin-right:6px;background:var(--teal);border-radius:50%}
+  .sec-scrub .sec-to::before {background:#b73c16}
+  .sec-figure figcaption {font-size:10.5px;letter-spacing:.02em;margin-top:13px;border-top:1px solid var(--line);padding-top:10px}
+  @container (max-width:460px) {
+    .sec-place,#sec-count {font-size:20px}
+    .sec-lakes {font-size:21px}
+  }
+}
+@media screen and (max-width:900px) {
+  .research-hero {display:flex;flex-direction:column;gap:0;align-items:stretch}
+  .research-intro,.sec-story,.sec-figure {width:min(100%,620px);margin-left:auto;margin-right:auto}
+  .research-intro h1 {font-size:clamp(39px,8vw,55px)}
+  .sec-story {margin-top:18px;padding-top:12px}
+  .research-intro .lead {font-size:19px;line-height:1.25;margin-top:12px}
+  .research-intro .links {margin-top:10px}
+  .sec-story .sec-models {margin-top:12px}
+  .sec-playback:not([hidden]) {gap:10px}
+  .sec-story h2 {font-size:clamp(24px,5vw,32px)}
+  .sec-figure {margin-top:20px}
+  .sec-story .sec-result {margin-top:12px}
+  .sec-models button {padding:9px 13px}
+  .sec-scrub div {font-size:clamp(11px,3.4vw,14px)}
+}
+@media print {
+  .sec-story,.sec-figure {display:none}
+}

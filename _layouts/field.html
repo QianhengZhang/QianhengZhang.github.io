@@ -25,6 +25,7 @@
 <meta property="og:title" content="{{ page.title | escape }}">
 <meta property="og:image" content="{{ site.url }}/images/atlas/{% if page.layout == 'cartography' %}{{ project.image }}{% else %}madison{% endif %}.webp">
 <link rel="stylesheet" href="/assets/field.css">
+{% if page.permalink == "/publications/" %}<link rel="stylesheet" href="/assets/sec-demo.css">{% endif %}
 </head>
 <body>
 <a href="#content" class="skip">Skip to content</a>

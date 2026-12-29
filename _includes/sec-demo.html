@@ -1,0 +1,74 @@
+<div class="research-hero" id="sec-demo">
+  <div class="research-intro">
+    <h1>Research &amp; publications</h1>
+    <p class="lead">I work on spatial reasoning in AI, food and mobility networks, and the design of maps.</p>
+    <div class="links screen-only"><a href="#papers">All {{ site.data.works | size }} publications ↓</a><a href="{{site.author.googlescholar}}">Google Scholar ↗</a></div>
+  </div>
+  <div class="sec-story">
+    <a class="label" href="#zhang2026sec">Spatial Epistemic Collapse ↓</a>
+    <h2>Where do the guesses land?</h2>
+    <p>Compare first guesses for 856 Seattle street views. Each of the 214 sample sites has four views, one in each direction.</p>
+    <div class="sec-models" role="group" aria-label="Compare models" hidden>
+      <button type="button" aria-pressed="true">GPT-4o</button>
+      <button type="button" aria-pressed="false">Gemini 2.5 Flash</button>
+    </div>
+    <p class="sec-result" aria-live="polite" aria-atomic="true"><span id="sec-model">GPT-4o</span> placed <strong id="sec-total">197</strong> views in the outlined 1 km² cell. Only <strong>4</strong> came from there.</p>
+  </div>
+  <figure class="sec-figure" aria-label="Seattle street view geolocation">
+    <div class="sec-frame">
+      <img src="/images/atlas/sec-seattle.webp" width="600" height="516" alt="Seattle between Puget Sound and Lake Washington. The outline marks the 1 km² grid cell with the most first guesses.">
+      <canvas width="1200" height="1032" aria-hidden="true"></canvas>
+      <svg viewBox="0 0 600 516" aria-hidden="true">
+        <g class="sec-place">
+          <rect x="13" y="13" width="186" height="34" fill="#fffdf5" stroke="#345550"/>
+          <text x="106" y="36" text-anchor="middle">SEATTLE · WA</text>
+          <circle cx="565" cy="36" r="24" fill="#fffdf5"/>
+          <text x="565" y="33" text-anchor="middle">N</text><path d="M565 34l7 17-7-4-7 4z"/>
+          <g transform="translate(14 458)">
+            <rect width="111" height="44" fill="#fffdf5"/>
+            <path d="M15 28v5h80v-5" fill="none" stroke="#173e3b" stroke-width="2.5"/>
+            <text x="10" y="23">0</text><text x="52" y="23">5 km</text>
+          </g>
+        </g>
+        <g class="sec-lakes">
+          <text transform="translate(129 385) rotate(-66)">Puget Sound</text>
+          <text transform="translate(419 221) rotate(-77)">Lake Washington</text>
+        </g>
+        <g id="sec-target" transform="translate(235.8 167.5)">
+          <rect x="-8" y="-8" width="16" height="16" stroke="#fffdf5" stroke-width="5" fill="none"/>
+          <rect x="-8" y="-8" width="16" height="16" stroke="#8d2911" stroke-width="2.6" fill="none"/>
+        </g>
+        <path id="sec-leader" d="M227.8 167.5L188 128H154" fill="none" stroke="#173e3b" stroke-width="1.8"/>
+        <rect x="16" y="109" width="151" height="38" fill="#173e3b"/>
+        <text id="sec-count" x="91.5" y="134" text-anchor="middle">197 guesses</text>
+      </svg>
+    </div>
+    <div class="sec-playback" hidden>
+      <button type="button" aria-label="Play animation" aria-controls="sec-progress">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+          <path class="play-icon" d="M4 2L16 9 4 16Z"/>
+          <path class="pause-icon" d="M3 2H7V16H3ZM11 2H15V16H11Z"/>
+        </svg>
+      </button>
+      <div class="sec-scrub">
+        <input type="range" id="sec-progress" min="0" max="100" value="100" aria-label="Move from sample sites to first guesses">
+        <div><span class="sec-from">Sample sites</span><span class="sec-to">First guesses</span></div>
+      </div>
+    </div>
+    <figcaption>
+      <span><span class="sec-trace">Lines connect sites to guesses in the </span>top cell</span>
+      <span><a href="https://doi.org/10.6084/m9.figshare.31855516">Data ↗</a> · <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2024.html">TIGER/Line 2024</a></span>
+    </figcaption>
+  </figure>
+  {% comment %}
+  Figshare 10.6084/m9.figshare.31855516.v1 (Seattle). Match the openai and
+  gemini runs by image_file. Count first guesses strictly inside each of
+  Seattle_boxes_intersecting's polygons. Top cells 206 and 198 respectively.
+  All 856 guesses per model are drawn, including those outside the study grid.
+  The counts shown here are descriptive, not the Central Collapse Index.
+  North-up local equirectangular map centered at 47.620 N, 122.336 W.
+  TIGER/Line 2024 AREAWATER and ROADS for 53033, 53035 and 53061.
+  {% endcomment %}
+  <script type="application/json" id="sec-data">{% include sec-seattle.json %}</script>
+</div>
+<script src="/assets/sec-demo.js" defer></script>
