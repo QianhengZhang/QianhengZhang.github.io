@@ -1,6 +1,15 @@
 {% assign heading = "h2" %}{% if page.url == "/" %}{% assign heading = "h3" %}{% endif %}
 <article class="map">
-<a href="{{m.url}}"><img src="/images/atlas/{{m.image}}.webp" loading="lazy" width="600" height="340" alt="{{m.alt | escape}}"><span class="label">{{m.kind}}</span><{{ heading }}>{{m.title | escape}} <span aria-hidden="true">↗</span></{{ heading }}></a>
+<a href="{{m.url}}">
+  <span class="map-cover">
+    <span class="map-window {{m.image}}">
+      <img src="/images/atlas/{{m.image}}.webp" loading="lazy" width="600" height="340" alt="{{m.alt | escape}}">
+      {% if m.credit %}<span class="map-credit">{{m.credit | escape}}</span>{% endif %}
+    </span>
+  </span>
+  <span class="label">{{m.kind}}</span>
+  <{{ heading }}>{{m.title | escape}} <span aria-hidden="true">↗</span></{{ heading }}>
+</a>
 <p>{{m.text | escape}}</p>
 {% assign note = site.portfolio | where: "map_image", m.image | first %}
 {% if note %}<a class="map-note" href="{{note.url}}">Map notes <span class="sr-only">for {{m.title | escape}}</span> →</a>{% endif %}

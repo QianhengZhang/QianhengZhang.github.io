@@ -2,6 +2,7 @@
   kind: Cultural geography
   url: https://qianhengzhang.github.io/HongKongMusicAtlas/#/
   image: hkmatlas
+  credit: © Mapbox © OpenStreetMap
   code: https://github.com/QianhengZhang/HongKongMusicAtlas
   alt: Map of locations mentioned in Cantopop songs
   text: Explore the places named in more than 160 Cantonese songs. Made with Yanbing Chen.
@@ -10,6 +11,7 @@
   kind: Network analysis
   url: https://gnnfoodflowportal.pods.icicleai.tapis.io/
   image: gnnffPortal
+  credit: © CARTO © OpenStreetMap contributors
   alt: Food flow visualization portal for the United States
   text: Compare estimated food flows across U.S. counties with flows at the scale of freight zones.
   code: https://github.com/GeoDS/GNNFoodFlow
@@ -19,6 +21,7 @@
   kind: Historical geography
   url: https://hgis.uw.edu/shiftingqueerspace/
   image: queerSpace
+  credit: © Mapbox © OpenStreetMap
   alt: Temporal atlas of venues in the United States
   text: Follow venue listings in Damron’s travel guide across five snapshots from 2000 to 2019.
 - title: Forgotten Tongues
