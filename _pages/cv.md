@@ -13,7 +13,8 @@ redirect_from:
 <div class="links"><a href="/publications/">Publications</a><a href="/talks/">Talks</a><a href="https://www.linkedin.com/in/qianheng-zhang/">LinkedIn ↗</a><a href="mailto:{{site.author.email}}">Email</a></div>
 <section><h2>Education</h2>
 <p><b>PhD in Geography</b> · University of Wisconsin–Madison, in progress<br>Advisor · Song Gao</p>
-<p><b>MS in Geography, Cartography and GIS</b> · University of Wisconsin–Madison, 2025<br><a href="https://digital.library.wisc.edu/1793/95184">Thesis on urban coyote ecology in Los Angeles</a></p>
+<p><b>MS in Computer Sciences</b> · University of Wisconsin–Madison, 2026</p>
+<p><b>MS in Cartography and Geographic Information Systems</b> · University of Wisconsin–Madison, 2025<br><a href="https://digital.library.wisc.edu/1793/95184">Thesis on urban coyote ecology in Los Angeles</a></p>
 <p><b>BA in Geography (Data Science)</b> · University of Washington, Seattle, 2023</p></section>
 <section class="flows"><h2>Selected experience</h2>
 <p><b>GeoDS Lab, UW–Madison</b> · 2024–present<br>Lead researcher on <a href="https://doi.org/10.1111/tgis.70135">GeoAnalystBench</a> and, since 2025, on <a href="/publications/#zhang2026sec">Spatial Epistemic Collapse</a> (accepted by IJGIS in 2026).</p>

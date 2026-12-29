@@ -16,6 +16,7 @@ redirect_from:
 <div class="bio">
 <p>I test how well AI models plan a GIS analysis, write code and represent places in images. I also build graph models of food flows between U.S. counties and make interactive maps.</p>
 <p>I'm a PhD student in Geography at the University of Wisconsin–Madison, advised by Song Gao in the <a href="https://geography.wisc.edu/geods/">Geospatial Data Science Lab</a>.</p>
+<p>I earned two MS degrees at UW–Madison, one in Computer Sciences and one in Cartography and GIS. My BA in Geography (Data Science) is from the University of Washington in Seattle.</p>
 <div class="links"><a href="mailto:{{ site.author.email }}">Email ↗</a><a href="{{site.author.googlescholar}}">Google Scholar ↗</a><a href="https://github.com/QianhengZhang">GitHub ↗</a></div>
 </div>
 </div>
