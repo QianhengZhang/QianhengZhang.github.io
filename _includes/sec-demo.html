@@ -1,22 +1,22 @@
 <div class="research-hero" id="sec-demo">
   <div class="research-intro">
     <h1>Research &amp; publications</h1>
-    <p class="lead">I work on spatial reasoning in AI, food and mobility networks, and the design of maps.</p>
+    <p class="lead">I study how AI understands places, how people and food move, and how we design maps.</p>
     <div class="links screen-only"><a href="#papers">All {{ site.data.works | size }} publications ↓</a><a href="{{site.author.googlescholar}}">Google Scholar ↗</a></div>
   </div>
   <div class="sec-story">
     <a class="label" href="#zhang2026sec">Spatial Epistemic Collapse ↓</a>
-    <h2>Where do the guesses land?</h2>
-    <p>Compare first guesses for 856 Seattle street views. Each of the 214 sample sites has four views, one in each direction.</p>
+    <h2>Can AI find the right spot?</h2>
+    <p>We asked two AI models to place 856 Seattle street photos on a map. The red square shows the area each model picked most often.</p>
     <div class="sec-models" role="group" aria-label="Compare models" hidden>
       <button type="button" aria-pressed="true">GPT-4o</button>
       <button type="button" aria-pressed="false">Gemini 2.5 Flash</button>
     </div>
-    <p class="sec-result" aria-live="polite" aria-atomic="true"><span id="sec-model">GPT-4o</span> placed <strong id="sec-total">197</strong> views in the outlined 1 km² cell. Only <strong>4</strong> came from there.</p>
+    <p class="sec-result" aria-live="polite" aria-atomic="true"><span id="sec-model">GPT-4o</span> put <strong id="sec-total">197</strong> photos in the red square. Only&nbsp;<strong>4</strong> were taken there.</p>
   </div>
-  <figure class="sec-figure" aria-label="Seattle street view geolocation">
+  <figure class="sec-figure" aria-label="Photo locations in Seattle">
     <div class="sec-frame">
-      <img src="/images/atlas/sec-seattle.webp" width="600" height="516" alt="Seattle between Puget Sound and Lake Washington. The outline marks the 1 km² grid cell with the most first guesses.">
+      <img src="/images/atlas/sec-seattle.webp" width="600" height="516" alt="Seattle between Puget Sound and Lake Washington. The red square shows the area the AI picked most often.">
       <canvas width="1200" height="1032" aria-hidden="true"></canvas>
       <svg viewBox="0 0 600 516" aria-hidden="true">
         <g class="sec-place">
@@ -40,7 +40,7 @@
         </g>
         <path id="sec-leader" d="M227.8 167.5L188 128H154" fill="none" stroke="#173e3b" stroke-width="1.8"/>
         <rect x="16" y="109" width="151" height="38" fill="#173e3b"/>
-        <text id="sec-count" x="91.5" y="134" text-anchor="middle">197 guesses</text>
+        <text id="sec-count" x="91.5" y="134" text-anchor="middle">197 photos</text>
       </svg>
     </div>
     <div class="sec-playback" hidden>
@@ -51,12 +51,12 @@
         </svg>
       </button>
       <div class="sec-scrub">
-        <input type="range" id="sec-progress" min="0" max="100" value="100" aria-label="Move from sample sites to first guesses">
-        <div><span class="sec-from">Sample sites</span><span class="sec-to">First guesses</span></div>
+        <input type="range" id="sec-progress" min="0" max="100" value="100" aria-label="Move from actual photo locations to AI predictions">
+        <div><span class="sec-from">Actual locations</span><span class="sec-to">AI predictions</span></div>
       </div>
     </div>
     <figcaption>
-      <span><span class="sec-trace">Lines connect sites to guesses in the </span>top cell</span>
+      <span>Red square · 1 km × 1 km</span>
       <span><a href="https://doi.org/10.6084/m9.figshare.31855516">Data ↗</a> · <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2024.html">TIGER/Line 2024</a></span>
     </figcaption>
   </figure>

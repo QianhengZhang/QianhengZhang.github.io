@@ -31,7 +31,6 @@
   .sec-place,#sec-count {font:600 17px ui-monospace,Menlo,monospace;fill:#173e3b}
   #sec-count {fill:#fffdf5}
   .sec-lakes {font:italic 18px Georgia,serif;letter-spacing:1px;fill:#174752}
-  .research-hero:not(.sec-ready) .sec-trace {display:none}
   .sec-playback:not([hidden]) {display:flex;align-items:center;gap:16px;margin-top:20px}
   .sec-playback button {display:grid;place-items:center;border-radius:50%;padding:0;width:44px;height:44px;flex:none}
   .sec-playback button:hover {background:var(--ink)}

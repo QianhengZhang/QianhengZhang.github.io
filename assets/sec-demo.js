@@ -20,11 +20,11 @@
 
   function draw(t) {
     progress = t;
-    const label = t === 0 ? '4 views' : t === 1 ? model.count + ' guesses' : '1 km²';
+    const label = t === 0 ? '4 photos' : t === 1 ? model.count + ' photos' : '1 km²';
     if (count.textContent !== label) count.textContent = label;
     range.value = Math.round(t * 100);
-    range.setAttribute('aria-valuetext', t === 0 ? 'Sample sites' :
-      t === 1 ? 'First guesses' : range.value + '% of the way to first guesses');
+    range.setAttribute('aria-valuetext', t === 0 ? 'Actual locations' :
+      t === 1 ? 'AI predictions' : range.value + '% of the way to AI predictions');
     ctx.clearRect(0, 0, 600, 516);
     // The segment is a location error, not a route. Keep only the highlighted
     // cell's lines at rest so other predictions remain legible.
@@ -101,7 +101,6 @@
   range.addEventListener('input', () => { draw(Number(range.value) / 100); pause(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   motion.addEventListener('change', () => { if (motion.matches) { draw(1); pause(); } });
-  root.classList.add('sec-ready');
   root.querySelector('.sec-models').hidden = false;
   root.querySelector('.sec-playback').hidden = false;
   select(0, false);
