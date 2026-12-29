@@ -8,7 +8,7 @@ Missing metadata is omitted, never guessed.
 {%- assign csl_over = site.data.csl.overrides[w.id] -%}
 {%- assign csl_type = csl_over.type | default: site.data.csl.types[w.type] -%}
 {%- capture csl_note -%}
-{%- if w.status == 'accepted' -%}Accepted{% if w.note %} · {% endif %}{%- endif -%}
+{%- if w.status == 'accepted' -%}Accepted{% if w.type == 'journal' %} in {{ w.year }}{% endif %}{% if w.note %} · {% endif %}{%- endif -%}
 {{ w.note }}
 {%- endcapture %}
   {
@@ -34,8 +34,10 @@ Missing metadata is omitted, never guessed.
     "URL": {{ w.url | jsonify }}
     {%- endif -%}
     {%- else %},
-    "status": {{ w.status | jsonify }},
+    "status": {{ w.status | jsonify }}
+    {%- if w.type != 'journal' %},
     "event-date": { "date-parts": [[{{ w.year }}]] }
+    {%- endif -%}
     {%- endif -%}
     {%- if w.volume %},
     "volume": {{ w.volume | jsonify }}

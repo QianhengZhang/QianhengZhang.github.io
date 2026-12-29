@@ -29,7 +29,7 @@ Missing metadata is omitted, never guessed.
 {%- endif -%}
 
 {%- capture cite_note -%}
-{%- if cite_w.status == 'accepted' -%}Accepted|{%- endif -%}
+{%- if cite_w.status == 'accepted' -%}Accepted{% if cite_w.type == 'journal' %} in {{ cite_w.year }}{% endif %}|{%- endif -%}
 {%- if cite_challenge -%}student challenge entry|{%- endif -%}
 {{ cite_w.note }}
 {%- endcapture -%}
@@ -40,7 +40,9 @@ Missing metadata is omitted, never guessed.
   author = { {{- cite_w.authors | join: ' and ' -}} },
   title = { {{- cite_title -}} },
   {{ cite_container }} = { {{- cite_venue -}} },
+  {%- unless cite_w.status == 'accepted' and cite_w.type == 'journal' %}
   year = { {{- cite_w.year -}} },
+  {%- endunless -%}
 {%- if cite_w.type == 'thesis' %}
   type = { {{- cite_degree -}} },
 {%- endif %}
@@ -73,7 +75,7 @@ Missing metadata is omitted, never guessed.
 
 {%- assign cite_end = cite_w.title | slice: -1 -%}
 {%- capture cite_text -%}
-{{ cite_w.authors | join: ', ' }}. {{ cite_w.year }}. {{ cite_w.title }}{% unless cite_end == '?' or cite_end == '!' %}.{% endunless %} {{ cite_w.venue }}
+{{ cite_w.authors | join: ', ' }}{% unless cite_w.status == 'accepted' and cite_w.type == 'journal' %}. {{ cite_w.year }}{% endunless %}. {{ cite_w.title }}{% unless cite_end == '?' or cite_end == '!' %}.{% endunless %} {{ cite_w.venue }}
 {%- if cite_w.volume %} {{ cite_w.volume }}{% if cite_w.issue %}({{ cite_w.issue }}){% endif %}{% endif -%}
 {%- if cite_w.pages %}, {% unless cite_w.type == 'journal' %}pp. {% endunless %}{{ cite_w.pages }}{% endif -%}
 .

@@ -7,7 +7,7 @@ permalink: /talks/
 <div class="talk-head">
 <h1>Talks</h1>
 </div>
-<article class="work"><div class="label">Mar 2026</div><div><h2>Spatial Epistemic Collapse: A Framework for Quantifying Spatial Bias in Generative GeoAI Using Street View Imagery</h2><p>AAG Annual Meeting · <a href="https://www.aag-giss.org/awards/student-honors">GISS-SG Student Honors Paper Competition</a></p></div></article>
+<article class="work"><div class="label">Mar 2026</div><div><h2>Spatial Epistemic Collapse: A Framework for Quantifying Spatial Bias in Generative GeoAI Using Street View Imagery</h2><p>AAG Annual Meeting · <a href="https://www.aag-giss.org/awards/student-honors">GISS-SG Student Honors Paper Competition</a> · <a href="/publications/#zhang2026sec">Related IJGIS article →</a></p></div></article>
 {% for t in site.talks reversed %}
 <article class="work"><div class="label">{{t.date | date: "%b %Y"}}</div><div><h2><a href="{{ t.url }}.html">{{ t.title | escape }}</a></h2><p>{{t.venue | escape}}{% unless t.venue contains t.location %} · {{t.location | escape}}{% endunless %}</p></div></article>
 {% endfor %}

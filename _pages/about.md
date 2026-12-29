@@ -19,6 +19,7 @@ redirect_from:
 </div>
 <section>
 <div class="section-title"><h2>Selected research</h2><a href="/publications/">All publications →</a></div>
+<div class="row"><div class="label">Spatial bias</div><div><h3><a href="/publications/#zhang2026sec">Spatial Epistemic Collapse</a></h3><p>When a vision-language model guesses where a street photo was taken, how often does it gravitate toward familiar places? We use the Central Collapse Index to measure this bias.</p></div><small>IJGIS · Accepted, 2026</small></div>
 <div class="row"><div class="label">GeoAI evaluation</div><div><h3><a href="https://doi.org/10.1111/tgis.70135">GeoAnalystBench ↗</a></h3><p>{% assign bench = site.publications | where: "work_key", "zhang2025geoanalystbench" | first %}Across <a href="{{bench.url}}.html">50 Python tasks</a>, models struggled most with spatial relationships and deciding where to locate a facility.</p></div><small>Transactions in GIS · 2025</small></div>
 <div class="row"><div class="label">Food networks</div><div><h3><a href="/publications/#zhang2026foodflow">Mapping food flows between counties</a></h3><p>We model how different kinds of food move through a national network and explore alternative scenarios.</p></div><small>ACM SIGSPATIAL · Accepted, 2026</small></div>
 <div class="row"><div class="label">Cartography</div><div><h3><a href="https://doi.org/10.4230/LIPIcs.GIScience.2023.93">The ethics of AI-generated maps ↗</a></h3><p>What makes an image look like a map, and what happens when the geography in it is wrong?</p></div><small>GIScience · 2023</small></div>

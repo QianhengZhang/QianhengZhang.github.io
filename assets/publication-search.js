@@ -4,6 +4,8 @@
   const fold = s => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
     .replace(/dall[ ·.-]?e/g, 'dalle').replace(/[\u2010-\u2015]/g, '-').replace(/\s+/g, ' ').trim();
   const groups = [
+    ['sec', 'spatial epistemic collapse'],
+    ['ijgis', 'international journal of geographical information science'],
     ['food flow', 'food flows', 'foodflow'],
     ['mobility flow', 'mobility flows'],
     ['county', 'counties'],

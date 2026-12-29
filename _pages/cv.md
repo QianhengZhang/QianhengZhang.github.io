@@ -16,7 +16,7 @@ redirect_from:
 <p><b>MS in Geography, Cartography and GIS</b> · University of Wisconsin–Madison, 2025<br><a href="https://digital.library.wisc.edu/1793/95184">Thesis on urban coyote ecology in Los Angeles</a></p>
 <p><b>BA in Geography (Data Science)</b> · University of Washington, Seattle, 2023</p></section>
 <section class="flows"><h2>Selected experience</h2>
-<p><b>GeoDS Lab, UW–Madison</b> · 2024–present<br>Lead researcher on <a href="https://doi.org/10.1111/tgis.70135">GeoAnalystBench</a> and, since 2025, on spatial bias in generative GeoAI.</p>
+<p><b>GeoDS Lab, UW–Madison</b> · 2024–present<br>Lead researcher on <a href="https://doi.org/10.1111/tgis.70135">GeoAnalystBench</a> and, since 2025, on <a href="/publications/#zhang2026sec">Spatial Epistemic Collapse</a> (accepted by IJGIS in 2026).</p>
 <p><b>NSF ICICLE Institute</b> · 2025–present<br>Lead developer for <a href="https://github.com/GeoDS/GNNFoodFlow">GNNFoodFlow</a>, a collaboration with Ohio State University on food flow prediction between U.S. counties.</p>
 <p><b>Humanistic GIS Lab, University of Washington</b> · 2022–2023<br>Research assistant working with Bo Zhao on web mapping and on the generation and detection of synthetic satellite imagery.</p>
 <p><b>Urban wildlife and human mobility</b> · 2024–present<br>I studied how human mobility relates to community reports of coyotes in Los Angeles County, including how people’s presence can affect what gets recorded.</p>

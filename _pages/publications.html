@@ -25,12 +25,13 @@ CSL JSON · <a href="/publications.csl.json" download="publications.csl.json">{{
 <a href="{{ m.url | escape }}">{{ m.title | escape }} ↗</a>
 {% if note %}<a href="{{ note.url }}">Map notes <span class="sr-only">for {{ m.title | escape }}</span> →</a>{% endif %}
 {% endif %}{% endfor %}{% endcapture %}
-{% if detail or p.listing or p.award or p.preprint or p.code or map_links != '' %}<div class="links">
+{% if detail or p.listing or p.award or p.preprint or p.code or p.dataset or map_links != '' %}<div class="links">
 {% if p.listing %}<a href="{{ p.listing }}">Conference acceptance list ↗</a>{% endif %}
 {% if p.award %}<a href="{{ p.award }}">Team award ↗</a>{% endif %}
 {% if p.preprint %}<a href="{{ p.preprint }}">{{p.version_label | default: 'Preprint'}} ↗</a>{% endif %}
 {% if detail %}<a href="{{detail.url}}.html">Details →</a>{% endif %}
-{% if p.code %}<a href="{{ p.code | escape }}">{{ p.code_label | default: 'Model code' | escape }} ↗</a>{% endif %}{{ map_links }}</div>{% endif %}
+{% if p.code %}<a href="{{ p.code | escape }}">{{ p.code_label | default: 'Model code' | escape }} ↗</a>{% endif %}
+{% if p.dataset %}<a href="{{ p.dataset | escape }}">Data ↗</a>{% endif %}{{ map_links }}</div>{% endif %}
 {% include citation-controls.html work=p %}</div>
 </article>
 {% endfor %}

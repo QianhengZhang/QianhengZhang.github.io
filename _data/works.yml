@@ -1,3 +1,25 @@
+- id: zhang2026sec
+  title: "Spatial Epistemic Collapse: Quantifying Spatial Bias in Generative GeoAI Using Street View Imagery"
+  authors:
+  - Qianheng Zhang
+  - Song Gao
+  - Chen Wei
+  - Zhiyong Zhou
+  - Xixuan Hao
+  - Yufei Zhou
+  - Yu-Chin Huang
+  - Yanbing Chen
+  - Ying Nie
+  - Hanchen Zhuang
+  - Tsung-Nan Chou
+  - Yuxuan Liang
+  venue: International Journal of Geographical Information Science
+  year: 2026
+  type: journal
+  status: accepted
+  code: https://github.com/GeoDS/SpatialEpistemicCollapse
+  code_label: Code
+  dataset: https://doi.org/10.6084/m9.figshare.31855516
 - id: zhang2026geoconcepts
   title: Improving the Quality of LLM-Generated Code by Core Geospatial Concepts
   authors:
