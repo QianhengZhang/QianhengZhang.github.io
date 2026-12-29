@@ -1,0 +1,37 @@
+{%- comment -%}
+  Highwire citation tags for one publication detail page.
+  Parameter: work = the _data/works.yml record named by page.work_key.
+  Prints no tags unless this page is a detail page that owns a published record.
+{%- endcomment -%}
+{%- assign record = include.work -%}
+{%- if page.layout == 'research-note' and page.collection == 'publications' and record.id == page.work_key and record.status == 'published' %}
+<meta name="citation_title" content="{{ record.title | escape }}">
+{%- for name in record.authors %}
+<meta name="citation_author" content="{{ name | escape }}">
+{%- endfor %}
+<meta name="citation_publication_date" content="{{ record.year }}">
+{%- case record.type %}
+{%- when 'journal' %}
+<meta name="citation_journal_title" content="{{ record.venue | escape }}">
+{%- if record.volume %}
+<meta name="citation_volume" content="{{ record.volume | escape }}">
+{%- endif %}
+{%- if record.issue %}
+<meta name="citation_issue" content="{{ record.issue | escape }}">
+{%- endif %}
+{%- when 'conference', 'workshop' %}
+<meta name="citation_conference_title" content="{{ record.venue | escape }}">
+{%- when 'thesis' %}
+<meta name="citation_dissertation_institution" content="{{ record.venue | split: ', ' | last | escape }}">
+{%- endcase %}
+{%- comment -%} Only "first–last" is a page range; e-location numbers are skipped. {%- endcomment -%}
+{%- assign span = record.pages | split: '–' %}
+{%- if span.size == 2 %}
+<meta name="citation_firstpage" content="{{ span[0] | strip | escape }}">
+<meta name="citation_lastpage" content="{{ span[1] | strip | escape }}">
+{%- endif %}
+{%- if record.doi %}
+<meta name="citation_doi" content="{{ record.doi | escape }}">
+{%- endif %}
+<meta name="citation_abstract_html_url" content="{{ site.url }}{{ page.url }}">
+{%- endif -%}

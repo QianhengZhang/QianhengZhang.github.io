@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <g transform="translate(15 16) rotate(-45)">
+    <!-- Land and rim -->
+    <circle r="15" fill="#fbfaf5"/>
+    <path d="M0 11.5Q0 15 2.2 16" fill="none" stroke="#fbfaf5" stroke-width="8" stroke-linecap="round"/>
+    <g fill="#105f60" stroke="#105f60" stroke-width="1.6" stroke-linejoin="round">
+      <!-- Upper lake -->
+      <path d="M-11.45 -4.2A12.2 12.2 0 0 1 11.22 -4.8Q7.8 -3.1 4.38 -2.5A6 6 0 0 0 -4.38 -2.5Q-7.92 -3 -11.45 -4.2Z"/>
+      <!-- Lower lake -->
+      <path d="M-9.54 7.6Q-6.96 6.3 -4.38 5.7A6 6 0 0 0 4.38 5.7Q6.7 6.6 9.03 8.2A12.2 12.2 0 0 1 -9.54 7.6Z"/>
+      <!-- Outlet and Q tail -->
+      <path d="M0 11.5Q0 15 2.2 16" fill="none" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <circle cy="1.6" r="3.6" fill="#bf4625"/>
+  </g>
+</svg>

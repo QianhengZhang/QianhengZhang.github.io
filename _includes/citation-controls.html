@@ -1,0 +1,11 @@
+{% include citation-data.liquid work=include.work %}
+<details class="cite" data-key="{{ include.work.id | escape }}">
+<summary>Cite<span class="sr-only"> {{ include.work.title | escape }}</span></summary>
+<p class="cite-text">{{ cite_text | escape }}</p>
+<div class="links cite-controls" hidden>
+<button type="button">Copy citation</button>
+<button type="button">Download BibTeX</button>
+<span role="status"></span>
+</div>
+<details class="bib-source"><summary>View BibTeX</summary><pre>{{ cite_bibtex | escape }}</pre></details>
+</details>

@@ -1,0 +1,21 @@
+---
+layout: field
+---
+<article class="detail">
+<a href="/talks/">← Talks</a>
+<p class="label">{{ page.date | date: "%B %Y" }}</p>
+<h1>{{ page.title | escape }}</h1>
+<p>{{ page.venue | escape }}{% unless page.venue contains page.location %} · {{ page.location | escape }}{% endunless %}</p>
+<section>{{ content }}</section>
+{% if page.work_key %}
+<div class="links">
+  <a href="/publications/#{{ page.work_key }}">Related publication →</a>
+  {% for map in site.data.atlas %}
+    {% if map.works contains page.work_key %}
+      {% assign note = site.portfolio | where: 'map_image', map.image | first %}
+      {% if note %}<a href="{{ note.url }}">{{ map.title | escape }} →</a>{% endif %}
+    {% endif %}
+  {% endfor %}
+</div>
+{% endif %}
+</article>

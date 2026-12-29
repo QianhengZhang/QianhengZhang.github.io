@@ -1,0 +1,254 @@
+- id: zhang2026geoconcepts
+  title: Improving the Quality of LLM-Generated Code by Core Geospatial Concepts
+  authors:
+  - Zhangyu Wang
+  - Qianheng Zhang
+  - Chen Wei
+  - Yaron Kanza
+  - Song Gao
+  venue: Proceedings of the 34th ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems (SIGSPATIAL '26)
+  year: 2026
+  type: conference
+  equal:
+  - 0
+  - 1
+  status: accepted
+  note: Industrial Track
+  listing: https://sigspatial2026.sigspatial.org/industry-accepted/
+  preprint: https://drive.google.com/file/d/1k5JeXtSdwVr74R3Ej_DiVRrlmumikb9c/view?usp=drivesdk
+- id: zhang2026foodflow
+  code: https://github.com/GeoDS/GNNFoodFlow
+  title: Multi-Type Food Flow Prediction and Scenario Analysis between U.S. Counties using Graph Neural Networks
+  authors:
+  - Qianheng Zhang
+  - Amit Vyas
+  - Carlos Guzman
+  - Michelle Miller
+  - Alfonso Morales
+  - Yiqun Xie
+  - Song Gao
+  venue: Proceedings of the 34th ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems (SIGSPATIAL '26)
+  year: 2026
+  type: conference
+  status: accepted
+  note: Applications Track
+  listing: https://sigspatial2026.sigspatial.org/application-accepted/
+  preprint: https://drive.google.com/file/d/1-9G3QHBoZhV3Fc7aeK9FE4pWoBjQuyRk/view?usp=drivesdk
+- id: zhang2026firescope
+  title: 'FireScope: Bridging Wildfire Questions and Geospatial Analysis with a Bounded LLM Agent'
+  authors:
+  - Qianheng Zhang
+  - Chen Wei
+  - Yanbing Chen
+  - Ying Nie
+  - Tang Sui
+  - Qunying Huang
+  - Song Gao
+  venue: 1st ACM SIGSPATIAL Student Challenge on Open Agents with Spatial Intelligence for Social Good (OASIS 2026)
+  year: 2026
+  type: workshop
+  status: accepted
+  note: Runner-up, Team FirePatroller
+  award: https://geography.wisc.edu/geods/archives/4435
+- id: domainshift2026
+  title: Quantifying Geographic Domain Shift to Decouple the Geospatial Transferability of Human Mobility Flow Generations
+  authors:
+  - Zhiyong Zhou
+  - Song Gao
+  - Qianheng Zhang
+  - Feng Zhang
+  - Zhenhong Du
+  venue: Annals of the American Association of Geographers
+  year: 2026
+  type: journal
+  status: published
+  doi: 10.1080/24694452.2026.2733292
+  note: Published online October 14, 2026
+  url: https://doi.org/10.1080/24694452.2026.2733292
+  pages: 1–21
+- id: zhang2025geoanalystbench
+  code: https://github.com/GeoDS/GeoAnalystBench
+  code_label: Benchmark data and code
+  title: 'GeoAnalystBench: A GeoAI Benchmark for Assessing Large Language Models for Spatial Analysis Workflow and Code Generation'
+  authors:
+  - Qianheng Zhang
+  - Song Gao
+  - Chen Wei
+  - Yibo Zhao
+  - Ying Nie
+  - Ziru Chen
+  - Shijie Chen
+  - Yu Su
+  - Huan Sun
+  venue: Transactions in GIS
+  year: 2025
+  type: journal
+  status: published
+  doi: 10.1111/tgis.70135
+  url: https://doi.org/10.1111/tgis.70135
+  volume: '29'
+  issue: '7'
+  pages: e70135
+  preprint: https://arxiv.org/abs/2509.05881
+- id: li2025autosdt
+  title: 'AutoSDT: Scaling Data-Driven Discovery Tasks Toward Open Co-Scientists'
+  authors:
+  - Yifei Li
+  - Hanane Nour Moussa
+  - Ziru Chen
+  - Shijie Chen
+  - Botao Yu
+  - Mingyi Xue
+  - Benjamin Burns
+  - Tzu-Yao Chiu
+  - Vishal Dey
+  - Zitong Lu
+  - Chen Wei
+  - Qianheng Zhang
+  - Tianyu Zhang
+  - Song Gao
+  - Xuhui Huang
+  - Xia Ning
+  - Nesreen K. Ahmed
+  - Ali Payani
+  - Huan Sun
+  venue: Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (EMNLP 2025), Main Conference
+  year: 2025
+  type: conference
+  equal:
+  - 0
+  - 1
+  status: published
+  url: https://aclanthology.org/2025.emnlp-main.1546/
+  doi: 10.18653/v1/2025.emnlp-main.1546
+  pages: 30396–30418
+  preprint: https://arxiv.org/abs/2506.08140
+- id: chen2025scienceagentbench
+  title: 'ScienceAgentBench: Toward Rigorous Assessment of Language Agents for Data-Driven Scientific Discovery'
+  authors:
+  - Ziru Chen
+  - Shijie Chen
+  - Yuting Ning
+  - Qianheng Zhang
+  - Boshi Wang
+  - Botao Yu
+  - Yifei Li
+  - Zeyi Liao
+  - Chen Wei
+  - Zitong Lu
+  - Vishal Dey
+  - Mingyi Xue
+  - Frazier N. Baker
+  - Benjamin Burns
+  - Daniel Adu-Ampratwum
+  - Xuhui Huang
+  - Xia Ning
+  - Song Gao
+  - Yu Su
+  - Huan Sun
+  venue: International Conference on Learning Representations (ICLR 2025)
+  year: 2025
+  type: conference
+  equal:
+  - 0
+  - 1
+  status: published
+  url: https://proceedings.iclr.cc/paper_files/paper/2025/hash/f12b4df26344f3be803c06b555252efe-Abstract-Conference.html
+  preprint: https://arxiv.org/abs/2410.05080
+- id: zhang2025foodflow
+  code: https://github.com/GeoDS/GNNFoodFlow
+  title: Scalable Inter-County Food Flow Prediction Using Graph Neural Networks
+  authors:
+  - Qianheng Zhang
+  - Dev Paul
+  - Michelle Miller
+  - Alfonso Morales
+  - Song Gao
+  venue: Proceedings of the 33rd ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems (SIGSPATIAL '25)
+  year: 2025
+  type: conference
+  status: published
+  doi: 10.1145/3748636.3764168
+  url: https://doi.org/10.1145/3748636.3764168
+  pages: 985–994
+- id: wei2025drivingrisk
+  title: 'GeoAI for Driving Risk Assessment via Vision-Language Models: A Knowledge Guided RAG System and Dual Evaluation'
+  authors:
+  - Chen Wei
+  - Yiwei Zhang
+  - Xi Guan
+  - Qianheng Zhang
+  - Yanbing Chen
+  - Yuhan Ji
+  - Yibo Zhao
+  - Maoping Wang
+  - Ying Nie
+  - Hanchen Zhuang
+  - Song Gao
+  venue: Proceedings of the 8th ACM SIGSPATIAL International Workshop on AI for Geographic Knowledge Discovery (GeoAI '25)
+  year: 2025
+  type: workshop
+  equal:
+  - 0
+  - 1
+  status: published
+  doi: 10.1145/3764912.3770832
+  url: https://doi.org/10.1145/3764912.3770832
+  pages: 161–173
+- id: zhang2025thesis
+  title: 'Mapping Urban Coyote Ecology in Los Angeles: Insights from Citizen Science and Human Mobility Data'
+  authors:
+  - Qianheng Zhang
+  venue: M.S. Thesis, Department of Geography, University of Wisconsin-Madison
+  year: 2025
+  type: thesis
+  status: published
+  url: https://digital.library.wisc.edu/1793/95184
+- id: zhang2024arcpy
+  title: Automating Geospatial Analysis Workflows Using ChatGPT-4
+  authors:
+  - Qianheng Zhang
+  - Song Gao
+  venue: Proceedings of the 32nd ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems (SIGSPATIAL '24)
+  year: 2024
+  type: conference
+  status: published
+  doi: 10.1145/3678717.3695760
+  note: Short Paper
+  url: https://doi.org/10.1145/3678717.3695760
+  pages: 715–716
+- id: qu2023fleegnn
+  title: 'FLEE-GNN: A Federated Learning System for Edge-Enhanced Graph Neural Network in Analyzing Geospatial Resilience of Multicommodity Food Flows'
+  authors:
+  - Yuxiao Qu
+  - Jinmeng Rao
+  - Song Gao
+  - Qianheng Zhang
+  - Wei-Lun Chao
+  - Yu Su
+  - Michelle Miller
+  - Alfonso Morales
+  - Patrick R. Huber
+  venue: Proceedings of the 6th ACM SIGSPATIAL International Workshop on AI for Geographic Knowledge Discovery (GeoAI '23)
+  year: 2023
+  type: workshop
+  status: published
+  doi: 10.1145/3615886.3627742
+  url: https://doi.org/10.1145/3615886.3627742
+  pages: 63–72
+- id: zhang2023dalle
+  title: 'The Ethics of AI-Generated Maps: DALL·E 2 and AI''s Implications for Cartography'
+  authors:
+  - Qianheng Zhang
+  - Yuhao Kang
+  - Robert Roth
+  venue: 12th International Conference on Geographic Information Science (GIScience 2023), LIPIcs vol. 277
+  year: 2023
+  type: conference
+  status: published
+  doi: 10.4230/LIPIcs.GIScience.2023.93
+  note: Short Paper
+  url: https://doi.org/10.4230/LIPIcs.GIScience.2023.93
+  preprint: https://arxiv.org/abs/2304.10743
+  version_label: Extended version
+  pages: 93:1–93:6

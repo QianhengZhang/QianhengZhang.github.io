@@ -1,36 +1,38 @@
 ---
-layout: archive
-title: "Publications"
+layout: field
+summary: "Search research by Qianheng Zhang and collaborators on geospatial AI, food flows, urban ecology and cartography. Download individual or collected citations."
 permalink: /publications/
-author_profile: true
+title: "Research & publications"
 ---
-
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
-{% include base_path %}
-
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
-
-
-
+<p class="contact print-only print-head">Qianheng (Joshua) Zhang · {{ site.url }}/publications/</p>
+<h1>Research &amp; publications</h1>
+<p class="lead">I work on spatial reasoning in AI, food and mobility networks, and the design of maps.</p>
+<p class="print-key"><span class="screen-only"><a href="{{site.author.googlescholar}}">Google Scholar ↗</a>　 </span>† Equal contribution</p>
+{% assign published = site.data.works | where: "status", "published" %}
+{% assign accepted = site.data.works | where: "status", "accepted" %}
+<p class="export"><a href="/publications.bib" download="publications.bib">Download all {{ site.data.works | size }} citations (BibTeX)</a><br>
+CSL JSON · <a href="/publications.csl.json" download="publications.csl.json">{{ published | size }} published works</a> · <a href="/publications-accepted.csl.json" download="publications-accepted.csl.json">{{ accepted | size }} accepted entries</a></p>
+<div class="filter" hidden><label for="query">Find a publication</label> <input type="search" placeholder="Title, author, venue or year" id="query"> <output for="query" id="count"></output><p id="no-works" hidden>No matches. Try a surname, a year or a shorter phrase.</p></div>
+{% for p in site.data.works %}
+<article class="work" id="{{p.id}}" data-status="{{p.status}}">
+<div class="label">{{p.year}} <br>{% if p.venue contains 'Challenge' %}Challenge entry{% else %}{{p.type}}{% endif %}{% if p.status == 'accepted' %}<br>Accepted{% endif %}</div>
+<div><h2>{% if p.url %}<a href="{{p.url}}">{{p.title | escape}} <span aria-hidden="true">↗</span></a>{% else %}{{p.title | escape}}{% endif %}</h2>
+<p class="byline">{% include byline.html %}</p>
+<small{% if p.doi or p.url %} data-ref="{% if p.doi %}https://doi.org/{{p.doi}}{% else %}{{p.url | escape}}{% endif %}"{% endif %}>{{p.venue | escape}}{% if p.note %} · {{p.note | escape}}{% endif %}</small>
+{% assign detail = site.publications | where: "work_key", p.id | first %}
+{% capture map_links %}{% for m in site.data.atlas %}{% if m.works contains p.id %}
+{% assign note = site.portfolio | where: "map_image", m.image | first %}
+<a href="{{ m.url | escape }}">{{ m.title | escape }} ↗</a>
+{% if note %}<a href="{{ note.url }}">Map notes <span class="sr-only">for {{ m.title | escape }}</span> →</a>{% endif %}
+{% endif %}{% endfor %}{% endcapture %}
+{% if detail or p.listing or p.award or p.preprint or p.code or map_links != '' %}<div class="links">
+{% if p.listing %}<a href="{{ p.listing }}">Conference acceptance list ↗</a>{% endif %}
+{% if p.award %}<a href="{{ p.award }}">Team award ↗</a>{% endif %}
+{% if p.preprint %}<a href="{{ p.preprint }}">{{p.version_label | default: 'Preprint'}} ↗</a>{% endif %}
+{% if detail %}<a href="{{detail.url}}.html">Details →</a>{% endif %}
+{% if p.code %}<a href="{{ p.code | escape }}">{{ p.code_label | default: 'Model code' | escape }} ↗</a>{% endif %}{{ map_links }}</div>{% endif %}
+{% include citation-controls.html work=p %}</div>
+</article>
+{% endfor %}
+<script src="/assets/citations.js" defer></script>
+<script src="/assets/publication-search.js" defer></script>

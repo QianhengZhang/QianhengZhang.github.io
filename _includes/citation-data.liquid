@@ -1,0 +1,82 @@
+{%- comment -%}
+Usage: include with work=ENTRY, then print cite_text or cite_bibtex.
+Missing metadata is omitted, never guessed.
+{%- endcomment -%}
+{%- assign cite_w = include.work -%}
+{%- assign cite_title = cite_w.title | prepend: '{' | append: '}' -%}
+{%- assign cite_venue = cite_w.venue -%}
+{%- assign cite_challenge = false -%}
+{%- if cite_w.venue contains 'Challenge' -%}{%- assign cite_challenge = true -%}{%- endif -%}
+{%- assign cite_url = nil -%}
+{%- if cite_w.status == 'published' -%}{%- assign cite_url = cite_w.url -%}{%- endif -%}
+
+{%- assign cite_type = 'inproceedings' -%}
+{%- assign cite_container = 'booktitle' -%}
+{%- if cite_w.type == 'journal' -%}
+  {%- assign cite_type = 'article' -%}
+  {%- assign cite_container = 'journal' -%}
+{%- elsif cite_w.type == 'thesis' -%}
+  {%- assign cite_type = 'mastersthesis' -%}
+  {%- assign cite_container = 'school' -%}
+  {%- assign cite_degree = cite_w.venue | split: ', ' | first -%}
+  {%- if cite_degree contains 'Ph' -%}{%- assign cite_type = 'phdthesis' -%}{%- endif -%}
+  {%- capture cite_prefix -%}{{ cite_degree }}, {% endcapture -%}
+  {%- assign cite_venue = cite_w.venue | remove_first: cite_prefix -%}
+  {%- assign cite_degree = cite_degree | prepend: '{' | append: '}' -%}
+{%- elsif cite_challenge -%}
+  {%- assign cite_type = 'misc' -%}
+  {%- assign cite_container = 'howpublished' -%}
+{%- endif -%}
+
+{%- capture cite_note -%}
+{%- if cite_w.status == 'accepted' -%}Accepted|{%- endif -%}
+{%- if cite_challenge -%}student challenge entry|{%- endif -%}
+{{ cite_w.note }}
+{%- endcapture -%}
+{%- assign cite_note = cite_note | split: '|' | join: '; ' -%}
+{%- assign cite_pages = cite_w.pages | replace: '–', '-' | replace: '--', '-' | replace: '-', '--' -%}
+
+{%- capture cite_fields %}
+  author = { {{- cite_w.authors | join: ' and ' -}} },
+  title = { {{- cite_title -}} },
+  {{ cite_container }} = { {{- cite_venue -}} },
+  year = { {{- cite_w.year -}} },
+{%- if cite_w.type == 'thesis' %}
+  type = { {{- cite_degree -}} },
+{%- endif %}
+{%- if cite_w.volume %}
+  volume = { {{- cite_w.volume -}} },
+{%- endif %}
+{%- if cite_w.issue %}
+  number = { {{- cite_w.issue -}} },
+{%- endif %}
+{%- if cite_w.pages %}
+  pages = { {{- cite_pages -}} },
+{%- endif %}
+{%- if cite_note != '' %}
+  note = { {{- cite_note -}} },
+{%- endif %}
+{%- endcapture -%}
+{%- comment -%} The doubled backslash is needed: Ruby treats a single one before an ampersand as "the match". {%- endcomment -%}
+{%- assign cite_fields = cite_fields | replace: '&', '\\&' | replace: '%', '\%' | replace: '#', '\#' | replace: '$', '\$' | replace: '_', '\_' -%}
+
+{%- capture cite_bibtex -%}
+@{{ cite_type }}{ {{- cite_w.id }},{{ cite_fields }}
+{%- if cite_w.doi %}
+  doi = { {{- cite_w.doi -}} },
+{%- endif %}
+{%- if cite_url %}
+  url = { {{- cite_url -}} },
+{%- endif %}
+}
+{%- endcapture -%}
+
+{%- assign cite_end = cite_w.title | slice: -1 -%}
+{%- capture cite_text -%}
+{{ cite_w.authors | join: ', ' }}. {{ cite_w.year }}. {{ cite_w.title }}{% unless cite_end == '?' or cite_end == '!' %}.{% endunless %} {{ cite_w.venue }}
+{%- if cite_w.volume %} {{ cite_w.volume }}{% if cite_w.issue %}({{ cite_w.issue }}){% endif %}{% endif -%}
+{%- if cite_w.pages %}, {% unless cite_w.type == 'journal' %}pp. {% endunless %}{{ cite_w.pages }}{% endif -%}
+.
+{%- if cite_note != '' %} [{{ cite_note }}].{% endif -%}
+{%- if cite_w.doi %} https://doi.org/{{ cite_w.doi }}{% elsif cite_url %} {{ cite_url }}{% endif -%}
+{%- endcapture -%}

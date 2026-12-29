@@ -1,14 +1,11 @@
 ---
-layout: archive
-title: "Portfolio"
+layout: field
+summary: "Explore interactive maps of Hong Kong music, food flows, endangered languages and queer spaces, with notes on their data and design."
 permalink: /portfolio/
-author_profile: true
+title: "Interactive maps"
+redirect_from:
+  - /_portfolio/
 ---
-
-{% include base_path %}
-
-
-{% for post in site.portfolio %}
-  {% include archive-single.html %}
-{% endfor %}
-
+<h1>Interactive maps</h1>
+<p class="lead">A song can put a street on the map. A change of scale can make a pattern disappear. These maps let you explore those choices.</p>
+<div class="gallery" id="collection">{% for m in site.data.atlas %}{% include plate.html %}{% endfor %}</div>

@@ -1,0 +1,57 @@
+{%- comment -%}
+Emits a CSL JSON array. Usage: include with status="published" or "accepted".
+Missing metadata is omitted, never guessed.
+{%- endcomment -%}
+{%- assign csl_works = site.data.works | where: "status", include.status -%}
+[
+{%- for w in csl_works -%}
+{%- assign csl_over = site.data.csl.overrides[w.id] -%}
+{%- assign csl_type = csl_over.type | default: site.data.csl.types[w.type] -%}
+{%- capture csl_note -%}
+{%- if w.status == 'accepted' -%}Accepted{% if w.note %} · {% endif %}{%- endif -%}
+{{ w.note }}
+{%- endcapture %}
+  {
+    "id": {{ w.id | jsonify }},
+    "type": {{ csl_type | jsonify }},
+    "title": {{ w.title | jsonify }},
+    "author": [
+    {%- for a in w.authors -%}
+    {%- assign csl_name = site.data.csl_names[a] %}
+      {% if csl_name %}{ "given": {{ csl_name.given | jsonify }}, "family": {{ csl_name.family | jsonify }} }{% else %}{ "literal": {{ a | jsonify }} }{% endif %}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+    ]
+    {%- if csl_over.fields -%}
+    {%- for f in csl_over.fields %},
+    {{ f[0] | jsonify }}: {{ f[1] | jsonify }}
+    {%- endfor -%}
+    {%- else %},
+    "container-title": {{ w.venue | jsonify }}
+    {%- endif -%}
+    {%- if w.status == 'published' %},
+    "issued": { "date-parts": [[{{ w.year }}]] }
+    {%- if w.url %},
+    "URL": {{ w.url | jsonify }}
+    {%- endif -%}
+    {%- else %},
+    "status": {{ w.status | jsonify }},
+    "event-date": { "date-parts": [[{{ w.year }}]] }
+    {%- endif -%}
+    {%- if w.volume %},
+    "volume": {{ w.volume | jsonify }}
+    {%- endif -%}
+    {%- if w.issue %},
+    "issue": {{ w.issue | jsonify }}
+    {%- endif -%}
+    {%- if w.pages %},
+    "page": {{ w.pages | jsonify }}
+    {%- endif -%}
+    {%- if w.doi %},
+    "DOI": {{ w.doi | jsonify }}
+    {%- endif -%}
+    {%- if csl_note != '' %},
+    "note": {{ csl_note | jsonify }}
+    {%- endif %}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]

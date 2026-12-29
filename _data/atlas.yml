@@ -1,0 +1,30 @@
+- title: Hong Kong Music Atlas
+  kind: Cultural geography
+  url: https://qianhengzhang.github.io/HongKongMusicAtlas/#/
+  image: hkmatlas
+  code: https://github.com/QianhengZhang/HongKongMusicAtlas
+  alt: Map of locations mentioned in Cantopop songs
+  text: Explore the places named in more than 160 Cantonese songs. Made with Yanbing Chen.
+  story: https://geography.wisc.edu/madgeognews/2025/10/31/from-a-playlist-to-an-award-winning-lyrical-map/
+- title: GNN Food Flow Portal
+  kind: Network analysis
+  url: https://gnnfoodflowportal.pods.icicleai.tapis.io/
+  image: gnnffPortal
+  alt: Food flow visualization portal for the United States
+  text: Compare estimated food flows across U.S. counties with flows at the scale of freight zones.
+  code: https://github.com/GeoDS/GNNFoodFlow
+  code_label: Model code
+  works: [zhang2025foodflow, zhang2026foodflow]
+- title: Shifting Queer Space in the United States
+  kind: Historical geography
+  url: https://hgis.uw.edu/shiftingqueerspace/
+  image: queerSpace
+  alt: Temporal atlas of venues in the United States
+  text: Follow venue listings in Damron’s travel guide across five snapshots from 2000 to 2019.
+- title: Forgotten Tongues
+  kind: Linguistic geography
+  url: https://qianhengzhang.github.io/Global-Endangered-Language-Map/
+  image: endangeredLanguage
+  code: https://github.com/QianhengZhang/Global-Endangered-Language-Map
+  alt: World map of extinct and endangered languages
+  text: Explore where endangered and extinct languages have been documented around the world.

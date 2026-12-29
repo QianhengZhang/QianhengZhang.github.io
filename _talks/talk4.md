@@ -1,13 +1,13 @@
 ---
-title: "Scalable Inter-County Food Flow Prediction Using Graph Neural Network"
+title: "Scalable Inter-County Food Flow Prediction Using Graph Neural Networks"
 collection: talks
+layout: field-talk
+work_key: zhang2025foodflow
 type: "Talk"
 permalink: /talks/2025-11-03-food-flow-gnn
-venue: "ACM 2025 SigSpatial"
+venue: "ACM 2025 SIGSPATIAL"
 date: 2025-11-03
 location: "Minneapolis, Minnesota, United States"
 ---
 
-This talk presents a scalable approach for predicting inter-county food flows using Graph Neural Networks (GNNs). We discuss model architecture, data integration strategies, and the implications for food supply chain optimization at regional and national scales.
-
-Presented at ACM 2025 SigSpatial, Minneapolis, Minnesota, United States (11/2025).
+Food shipments often appear in the data as totals for large regions. How much food moves between individual counties? We modeled counties as a network and used a graph neural network to estimate food flows between them.

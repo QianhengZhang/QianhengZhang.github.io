@@ -1,0 +1,23 @@
+# Maps works.yml types to CSL types. Unmapped types export null and fail the tests.
+types:
+  journal: article-journal
+  conference: paper-conference
+  workshop: paper-conference
+  thesis: thesis
+
+# Reviewed exceptions. "fields" replaces the default container-title: venue.
+overrides:
+  zhang2026firescope:
+    type: document
+    fields:
+      genre: Student challenge entry
+      event-title: 1st ACM SIGSPATIAL Student Challenge on Open Agents with Spatial Intelligence for Social Good (OASIS 2026)
+  zhang2025thesis:
+    fields:
+      genre: M.S. Thesis
+      publisher: Department of Geography, University of Wisconsin-Madison
+  zhang2023dalle:
+    fields:
+      container-title: 12th International Conference on Geographic Information Science (GIScience 2023)
+      collection-title: LIPIcs
+      collection-number: '277'

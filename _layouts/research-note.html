@@ -1,0 +1,29 @@
+---
+layout: field
+---
+{% assign p = site.data.works | where: "id", page.work_key | first %}
+<article class="detail">
+<a href="/publications/#{{ p.id }}">← Research &amp; publications</a>
+<p class="label">{{ p.type }} · {{ p.year }}</p>
+<h1>{{ p.title | escape }}</h1>
+<p>{% include byline.html %}</p>
+{% if p.equal %}<small>† Equal contribution</small>{% endif %}
+<p><em>{{ p.venue | escape }}</em>{% if p.volume %} {{ p.volume }}{% if p.issue %}({{p.issue}}){% endif %}{% endif %}{% if p.pages %} · {{ p.pages }}{% endif %}</p>
+<div class="links">
+{% if p.url %}<a href="{{p.url}}">{% if p.type == 'thesis' %}University repository{% else %}Published paper{% endif %} ↗</a>{% endif %}
+{% if p.preprint %}<a href="{{p.preprint}}">{{p.version_label | default: 'Preprint'}} ↗</a>{% endif %}
+{% if p.code %}<a href="{{ p.code | escape }}">{{ p.code_label | default: 'Model code' | escape }} ↗</a>{% endif %}
+</div>
+{% if p.doi %}<p><small>DOI <a href="https://doi.org/{{p.doi}}">{{ p.doi }}</a></small></p>{% endif %}
+{% include citation-controls.html work=p %}
+<script src="/assets/citations.js" defer></script>
+{% assign intro = site.data.summaries[p.id] %}
+{% if intro %}
+<section class="reading-note" aria-labelledby="research-question">
+<h2 id="research-question">{{ intro.question | escape }}</h2>
+<p>{{ intro.answer | escape }}</p>
+{% if p.id == "chen2025scienceagentbench" %}<p class="version-note">The <a href="{{ p.preprint }}">preprint</a> also reports a separate o1-preview experiment. It reached 42.2% at more than ten times the cost of the other language models.</p>{% endif %}
+</section>
+{% endif %}
+<section class="research-text"><h2>Study description</h2>{{ content }}</section>
+</article>

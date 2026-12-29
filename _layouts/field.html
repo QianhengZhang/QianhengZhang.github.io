@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<title>{{ page.title | escape }}{% unless page.permalink == '/' %} · Qianheng Zhang{% endunless %}</title>
+{% assign overview = page.summary | default: site.description %}
+{% if page.layout == 'research-note' %}
+  {% assign paper = site.data.works | where: 'id', page.work_key | first %}
+  {% capture overview %}{{ paper.title }}. {{ paper.venue }}, {{ paper.year }}.{% endcapture %}
+{% elsif page.layout == 'field-talk' %}
+  {% capture overview %}{{ page.title }}. {{ page.venue }}, {{ page.date | date: '%Y' }}.{% endcapture %}
+{% elsif page.layout == 'cartography' %}
+  {% assign project = site.data.atlas | where: 'image', page.map_image | first %}
+  {% assign overview = project.text %}
+{% endif %}
+{% assign overview = overview | strip_html | strip | truncate: 190 | escape %}
+<meta name="description" content="{{ overview }}">
+<meta property="og:description" content="{{ overview }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="website">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{% if page.layout == "research-note" %}{% include citation-meta.html work=paper %}{% endif %}
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:image" content="{{ site.url }}/images/atlas/{% if page.layout == 'cartography' %}{{ project.image }}{% else %}madison{% endif %}.webp">
+<link rel="stylesheet" href="/assets/field.css">
+</head>
+<body>
+<a href="#content" class="skip">Skip to content</a>
+<header><a class="brand" href="/">{% include isthmus.html %}Qianheng Zhang</a>
+<nav aria-label="Primary">{% for item in site.data.navigation.main %}<a href="{{ item.url }}"{% if page.permalink == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}</nav></header>
+<main id="content">{{ content }}</main>
+<footer><span>Qianheng Zhang · Madison, Wisconsin</span><div class="links"><a href="mailto:{{ site.author.email }}">Email</a><a href="{{site.author.googlescholar}}">Scholar</a><a href="{{ site.author.orcid }}">ORCID</a><a href="https://github.com/QianhengZhang">GitHub</a></div></footer>
+</body></html>

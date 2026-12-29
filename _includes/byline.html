@@ -1,0 +1,1 @@
+{% for a in p.authors %}{% if a == 'Qianheng Zhang' %}<strong>{{ a }}</strong>{% else %}{{a | escape}}{% endif %}{% if p.equal contains forloop.index0 %}†{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}

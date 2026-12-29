@@ -1,0 +1,6 @@
+---
+layout: null
+sitemap: false
+permalink: /publications.csl.json
+---
+{% include csl-list.liquid status="published" %}

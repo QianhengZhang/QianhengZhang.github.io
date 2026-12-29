@@ -1,0 +1,10 @@
+---
+layout: null
+sitemap: false
+permalink: /publications.bib
+---
+{%- for p in site.data.works -%}
+{%- include citation-data.liquid work=p -%}
+{{ cite_bibtex }}
+
+{% endfor -%}

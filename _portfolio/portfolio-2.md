@@ -1,17 +1,20 @@
 ---
-title: "Global Endangered Language Map Project"
-excerpt: "This project aims to visualize the endangered languages in the world in an interactive way. <br/><img src='/images/endangeredLanguage.jpg' style='width:500px; height:300px;'>"
+layout: cartography
+title: Forgotten Tongues
 collection: portfolio
+map_image: endangeredLanguage
 ---
+## What makes a hot spot?
 
-In a world that continues to globalize, linguistic diversity is in grave danger. Languages, the vibrant vessels of culture, history, and identity, are vanishing at an alarming rate. Each lost language takes with it a unique worldview and irreplaceable cultural treasures. The Forgotten Tongues project shines a light on this urgent issue, mapping 2,951 extinct and endangered languages across the globe.
+A bright patch can come from a single language with many first-language speakers or from several nearby records. The heat map weights points by speaker count and adjusts its color scale to the current view. The same shade of red can mean different things after you pan.
 
-The project categorizes each language by its level of endangerment: Shifting, Threatened, Nearly Extinct, Moribund, and Extinct. The proportional symbol map identifies the locations of these linguistic communities, with bubble sizes indicating their current speaking populations. Meanwhile, the heatmap highlights clusters where linguistic diversity is most at risk.
+Switch to circles to inspect the records. Color shows endangerment status. Larger circles indicate more speakers, but a circle with twice the area does not imply twice as many speakers. Even a record with zero reported speakers gets a visible dot.
 
-This map is more than a snapshot of fading words and phrases; it's a call to action to preserve the rich heritage they represent.
+A point locates a record. It cannot show the full area where people speak a language or all the places they have moved to.
 
-Explore it in [Forgotten Tongues: Extinct & Endangered Languages
-](https://qianhengzhang.github.io/Global-Endangered-Language-Map/).
+**Map by** Yanbing Chen, Maggie Lehane and Qianheng Zhang.
+
+**Sources** · [Global predictors of language endangerment](https://www.nature.com/articles/s41559-021-01604-y) and [World Atlas of Language Structures data](https://www.kaggle.com/datasets/averkij/wals-dataset).
 
 
-
+**Map methods** · [Symbol sizes and heat weights](https://github.com/QianhengZhang/Global-Endangered-Language-Map/blob/5bf2ad3b50166b816824185d328c8615d6d87101/js/main.js#L206-L296) · [Color scale for the current view](https://github.com/QianhengZhang/Global-Endangered-Language-Map/blob/5bf2ad3b50166b816824185d328c8615d6d87101/lib/leaflet-heatmap.js#L111-L153)
