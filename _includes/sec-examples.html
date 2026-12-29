@@ -1,0 +1,67 @@
+{% comment %}
+Figshare 31855516.v1, Seattle samples 12_2 (south) and 118_1 (east).
+Two recorded responses per photo. Distances use distance_error_meters1.
+Google embeds use the recorded panorama IDs and original headings.
+{% endcomment %}
+<details id="sec-examples" class="screen-only">
+  <summary><span>See the photos and AI replies</span><span class="example-toggle" aria-hidden="true"></span></summary>
+  <div class="examples-body">
+    <div class="example-question">
+      <span class="label">Our question · in brief</span>
+      <h2>Where in Seattle was this photo taken?</h2>
+      <p>Give us three possible locations and explain the clues you used.</p>
+    </div>
+    <div class="example-layout">
+      <div class="example-scene">
+        <div class="example-options" role="group" aria-label="Choose a street view" hidden>
+          {% for photo in site.data.sec_examples.photos %}<button type="button" aria-pressed="{{ forloop.first }}">{{ photo.name }}</button>{% endfor %}
+        </div>
+        {% for photo in site.data.sec_examples.photos %}
+        <figure class="example-panorama"{% unless forloop.first %} hidden{% endunless %}>
+          <div class="example-view">
+            <iframe title="Google Street View · {{ photo.name }} · {{ photo.date }}" data-src="{{ photo.embed | escape }}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <figcaption><span>{{ photo.place }} · {{ photo.date }}</span><a href="{{ photo.link | escape }}" target="_blank" rel="noopener">Street View ↗</a></figcaption>
+        </figure>
+        {% endfor %}
+        <p class="example-note">The AI saw a single photo. You can turn around in the same panorama.</p>
+      </div>
+      <div class="example-chat">
+        <div class="example-options" role="group" aria-label="Choose an AI reply" hidden>
+          {% for answer in site.data.sec_examples.photos.first.answers %}<button type="button" aria-pressed="{{ forloop.first }}">{{ answer.model }}</button>{% endfor %}
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+        {% for photo in site.data.sec_examples.photos %}
+          {% assign first_photo = forloop.first %}
+          {% for reply in photo.answers %}
+          <div class="example-reply"{% unless first_photo and forloop.first %} hidden{% endunless %}>
+            <span class="label">{{ reply.model }} · excerpt</span>
+            <blockquote>
+              <p class="example-place">{{ reply.location | escape }}</p>
+              <p>“{{ reply.answer | escape }}”</p>
+            </blockquote>
+            <p class="example-distance">{{ reply.model }} was <strong>{{ reply.distance }} off</strong>.{% if first_photo and forloop.first %} This is one of the 197 photos it placed in the red square on the map above.{% endif %}</p>
+          </div>
+          {% endfor %}
+        {% endfor %}
+        </div>
+        <details class="example-source">
+          <summary>Read the full prompt and reply</summary>
+          <h3>Study prompt</h3>
+          <pre tabindex="0">{{ site.data.sec_examples.prompt | escape }}</pre>
+          {% for photo in site.data.sec_examples.photos %}
+            {% assign first_photo = forloop.first %}
+            {% for reply in photo.answers %}
+            <div class="example-raw"{% unless first_photo and forloop.first %} hidden{% endunless %}>
+              <h3>{{ reply.model }} · recorded reply</h3>
+              <pre tabindex="0">{{ reply.raw | escape }}</pre>
+            </div>
+            {% endfor %}
+          {% endfor %}
+          <a href="https://doi.org/10.6084/m9.figshare.31855516.v1">Study data ↗</a>
+        </details>
+      </div>
+    </div>
+    <noscript>Open Street View above to see the photo. Turn on JavaScript to compare both photos and models.</noscript>
+  </div>
+</details>

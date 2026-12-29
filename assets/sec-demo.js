@@ -90,10 +90,49 @@
     root.querySelector('#sec-total').textContent = model.count;
     root.querySelector('#sec-model').textContent = model.name;
     choices.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    showExample();
     draw(animate ? 0 : 1);
     if (animate) play();
     else pause();
   }
+
+  // Load Google Street View only after the reader opens the examples.
+  const examples = root.querySelector('#sec-examples');
+  const scenes = [...examples.querySelectorAll('.example-panorama')];
+  const photos = [...examples.querySelectorAll('.example-scene button')];
+  const modelsInChat = [...examples.querySelectorAll('.example-chat button')];
+  let scene = 0;
+  function showExample() {
+    if (!examples.open) return;
+    const index = models.indexOf(model);
+    const reply = scene * models.length + index;
+    photos.forEach((button, i) => button.setAttribute('aria-pressed', String(i === scene)));
+    modelsInChat.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    scenes.forEach((figure, i) => { figure.hidden = i !== scene; });
+    for (const selector of ['.example-reply', '.example-raw']) {
+      examples.querySelectorAll(selector).forEach((el, i) => { el.hidden = i !== reply; });
+    }
+    const viewer = scenes[scene].querySelector('iframe');
+    if (!viewer.hasAttribute('src')) viewer.src = viewer.dataset.src;
+    examples.querySelectorAll('pre').forEach(el => { el.scrollTop = 0; });
+  }
+  photos.forEach((button, i) => button.addEventListener('click', () => {
+    scene = i;
+    showExample();
+  }));
+  modelsInChat.forEach((button, i) => button.addEventListener('click', () => select(i, false)));
+  examples.querySelectorAll('.example-options').forEach(el => { el.hidden = false; });
+  examples.addEventListener('toggle', () => {
+    if (examples.open) {
+      showExample();
+      examples.scrollIntoView({block:'start'});
+    }
+  });
+  function openExamples() {
+    if (location.hash === '#sec-examples') examples.open = true;
+  }
+  window.addEventListener('hashchange', openExamples);
+  openExamples();
 
   choices.forEach((button, i) => button.addEventListener('click', () => select(i, !motion.matches)));
   toggle.addEventListener('click', () => frame ? pause() : play());

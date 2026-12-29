@@ -118,7 +118,7 @@ figcaption{font-size:10px}
 .map-note{font-size:15px;font-weight:550}
 .sr-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 .work>div,.cite{min-width:0}
-.cite,.export{font-size:15px}
+.cite{font-size:15px}
 .cite{margin:9px 0 0;color:var(--teal)}
 .cite summary{cursor:pointer;width:fit-content;padding:4px 0;font-weight:550}
 .cite[open]{border-left:2px solid var(--teal);padding:0 0 0 14px}
@@ -128,7 +128,7 @@ figcaption{font-size:10px}
 .cite-controls button{background:transparent;color:var(--teal);border:1px solid #6b8b86;border-radius:3px;padding:8px 12px;font:inherit;cursor:pointer}
 .cite-controls button:hover{background:#e7f1ec}
 .bib-source{font-size:14px}
-@media print{.cite,.export{display:none}}
+@media print{.cite{display:none}}
 
 .map-stage{position:relative}
 

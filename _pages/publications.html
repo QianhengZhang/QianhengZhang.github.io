@@ -1,17 +1,15 @@
 ---
 layout: field
-summary: "Search research by Qianheng Zhang and collaborators on geospatial AI, food flows, urban ecology and cartography. Download individual or collected citations."
+summary: "Search research by Qianheng Zhang and collaborators on geospatial AI, food flows, urban ecology and cartography. Explore street photos and AI predictions, or cite a paper."
 permalink: /publications/
 title: "Research & publications"
 ---
 <p class="contact print-only print-head">Qianheng (Joshua) Zhang · {{ site.url }}/publications/</p>
 {% include sec-demo.html %}
-<p id="papers" class="print-key">† Equal contribution</p>
-{% assign published = site.data.works | where: "status", "published" %}
-{% assign accepted = site.data.works | where: "status", "accepted" %}
-<p class="export"><a href="/publications.bib" download="publications.bib">Download all {{ site.data.works | size }} citations (BibTeX)</a><br>
-CSL JSON · <a href="/publications.csl.json" download="publications.csl.json">{{ published | size }} published works</a> · <a href="/publications-accepted.csl.json" download="publications-accepted.csl.json">{{ accepted | size }} accepted entries</a></p>
+<div id="papers">
 <div class="filter" hidden><label for="query">Find a publication</label> <input type="search" placeholder="Title, author, venue or year" id="query"> <output for="query" id="count"></output><p id="no-works" hidden>No matches. Try a surname, a year or a shorter phrase.</p></div>
+<p class="print-key">† Equal contribution</p>
+</div>
 {% for p in site.data.works %}
 <article class="work" id="{{p.id}}" data-status="{{p.status}}">
 <div class="label">{{p.year}} <br>{% if p.venue contains 'Challenge' %}Challenge entry{% else %}{{p.type}}{% endif %}{% if p.status == 'accepted' %}<br>Accepted{% endif %}</div>

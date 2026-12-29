@@ -9,23 +9,6 @@
       link.remove();
       setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
-  const all = document.querySelector('.export a[download$=".bib"]');
-  if (all && location.protocol === 'file:') {
-    all.addEventListener('click', event => {
-      event.preventDefault();
-      const entries = Array.from(document.querySelectorAll('.cite pre'), el => el.textContent);
-      save(all.download, entries.join('\n\n') + '\n');
-    });
-  }
-  if (location.protocol === 'file:') {
-    for (const link of document.querySelectorAll('.export a[download$=".json"]')) {
-      const source = document.getElementById('local-' + link.download);
-      if (source) link.addEventListener('click', event => {
-        event.preventDefault();
-        save(link.download, source.textContent, 'application/json;charset=utf-8');
-      });
-    }
-  }
   for (const tpl of document.querySelectorAll('details.cite')) {
     const read = selector => tpl.querySelector(selector).textContent;
     const controls = tpl.querySelector('.cite-controls');
