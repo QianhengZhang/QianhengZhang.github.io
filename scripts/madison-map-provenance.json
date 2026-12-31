@@ -1,0 +1,89 @@
+{
+  "description": "Homepage Madison basemap; all geometry and landmark coordinates are Census TIGER/Line 2024, not AI-generated.",
+  "source_urls": {
+    "water": {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_55025_areawater.zip",
+      "sha256": "fcfdb800c35c3dbf4d9b101a79b946f8ffde77ab8a76c3f803a15155ffbe1145",
+      "source_crs": "NAD83 (EPSG:4269)"
+    },
+    "roads": {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_55025_roads.zip",
+      "sha256": "ed59998b45ba9730b5cc35edd4c915a73673e48309f023d7a934d93eac066f85",
+      "source_crs": "NAD83 (EPSG:4269)"
+    },
+    "area_landmarks": {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREALM/tl_2024_55_arealm.zip",
+      "sha256": "645789bdc29f58f523ec96175725531991400ecf4de2c248f7f5504b40d785ba",
+      "source_crs": "NAD83 (EPSG:4269)"
+    },
+    "point_landmarks": {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2024/POINTLM/tl_2024_55_pointlm.zip",
+      "sha256": "9bb2216a0a44d7b146b6e9cb921cb9d78b811920ac8c24e5fac451889a8a4a90",
+      "source_crs": "NAD83 (EPSG:4269)"
+    }
+  },
+  "viewbox": [
+    0,
+    0,
+    560,
+    400
+  ],
+  "projection": "NAD83 / UTM zone 16N (EPSG:26916)",
+  "projected_bounds_m": [
+    299433.88120913046,
+    4768371.665807962,
+    310633.88120913046,
+    4776371.665807962
+  ],
+  "geographic_center_lonlat": [
+    -89.395,
+    43.079
+  ],
+  "metres_per_svg_unit": 20,
+  "simplification_metres": 1.0,
+  "scale_bar_projected_metres": 2000,
+  "true_north_rotation_degrees": 1.6364661380268533,
+  "water": {
+    "features": 47,
+    "polygon_parts": 34
+  },
+  "roads_by_class": {
+    "local": 1418,
+    "secondary": 24,
+    "primary": 10,
+    "service": 24
+  },
+  "distinct_road_ids": 1476,
+  "landmarks": {
+    "campus": {
+      "source_name": "University of Wisconsin-Bascom Hall",
+      "source_id": "110689305189",
+      "lon": -89.404537,
+      "lat": 43.07561,
+      "viewbox_xy": [
+        240.64037099860434,
+        217.71291054110043
+      ]
+    },
+    "capitol": {
+      "source_name": "Wisconsin State Capitol",
+      "source_id": "110689971836",
+      "lon": -89.384172,
+      "lat": 43.0746892,
+      "viewbox_xy": [
+        323.39398574423103,
+        225.19331812663003
+      ]
+    }
+  },
+  "lake_label_xy": {
+    "Lake Mendota": [
+      172.66521307237272,
+      107.99732579304836
+    ],
+    "Lake Monona": [
+      427.56764036848324,
+      263.0799500598572
+    ]
+  }
+}
