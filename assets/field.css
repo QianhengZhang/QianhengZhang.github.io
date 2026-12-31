@@ -284,7 +284,7 @@ main:has(.print-head) .lead{display:none}
   .hero .lead { margin: 17px 0 2px; font-size: clamp(1.3rem, 2.15vw, 1.55rem); }
   .bio p { margin: 12px 0; }
   .bio .links { margin-top: 17px; gap: 8px 20px; }
-  .hero .plate { align-self: center; }
+  .hero .plate { align-self: end; }
   .plate svg { outline: none; border: 1px solid var(--line); border-radius: 3px; }
   .plate figcaption { margin-top: 11px; color: var(--muted); }
 
