@@ -7,6 +7,12 @@ permalink: /talks/
 <div class="talk-head">
 <h1>Talks</h1>
 </div>
+{% assign food = site.data.works | where: "id", "zhang2026foodflow" | first %}
+<article class="work"><div class="label">Nov 2026</div><div><h2><a href="/publications/#zhang2026foodflow">{{ food.title | escape }}</a></h2><p><a href="https://sigspatial2026.sigspatial.org/">ACM SIGSPATIAL 2026</a> · Riverside, California, United States</p></div></article>
+{% assign fire = site.data.works | where: "id", "zhang2026firescope" | first %}
+<article class="work"><div class="label">Nov 2026</div><div><h2><a href="/publications/#zhang2026firescope">{{ fire.title | escape }}</a></h2><p><a href="https://sigspatial2026.sigspatial.org/workshops.html">ACM SIGSPATIAL 2026 · OASIS</a> · Riverside, California, United States</p></div></article>
+{% assign bench = site.data.works | where: "id", "zhang2025geoanalystbench" | first %}
+<article class="work"><div class="label">Jul 2026</div><div><h2><a href="/publications/#zhang2025geoanalystbench">{{ bench.title | escape }}</a></h2><p><a href="https://www.esri.com/about/newsroom/announcements/2026-esri-user-conference-to-focus-on-creating-a-more-intelligent-world-with-gis">Esri User Conference 2026</a> · San Diego, California, United States</p></div></article>
 <article class="work"><div class="label">Mar 2026</div><div><h2>Spatial Epistemic Collapse: A Framework for Quantifying Spatial Bias in Generative GeoAI Using Street View Imagery</h2><p>AAG Annual Meeting · <a href="https://www.aag-giss.org/awards/student-honors">GISS-SG Student Honors Paper Competition</a> · <a href="/publications/#zhang2026sec">Related IJGIS article →</a></p></div></article>
 {% for t in site.talks reversed %}
 <article class="work"><div class="label">{{t.date | date: "%b %Y"}}</div><div><h2><a href="{{ t.url }}.html">{{ t.title | escape }}</a></h2><p>{{t.venue | escape}}{% unless t.venue contains t.location %} · {{t.location | escape}}{% endunless %}</p></div></article>
