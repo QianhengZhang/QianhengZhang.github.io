@@ -356,3 +356,19 @@ main:has(.print-head) .lead{display:none}
     footer { gap: 12px; }
   }
 }
+
+/* Content-first pages: one typography scale for the research question and
+   body, and no empty category column or repeated global footer. */
+.research-question{font:inherit;font-weight:700;line-height:inherit;letter-spacing:normal;margin:17px 0 2px;max-width:66ch}
+.row{grid-template-columns:minmax(0,1fr) minmax(140px,23%)}
+.plate .map-source{justify-content:flex-end;text-transform:none;letter-spacing:normal}
+@media screen {
+  main{padding-bottom:48px}
+  #papers{margin-top:22px}
+  .row{grid-template-columns:minmax(0,1fr) minmax(140px,21%)}
+  @media(max-width:860px){
+    .row{grid-template-columns:minmax(0,1fr)}
+    .research-question{margin-top:14px}
+    main{padding-bottom:30px}
+  }
+}

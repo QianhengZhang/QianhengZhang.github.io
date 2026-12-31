@@ -4,9 +4,8 @@ layout: field
 {% assign m = site.data.atlas | where: "image", page.map_image | first %}
 <article class="detail">
 <a href="/portfolio/">← Interactive maps</a>
-<p class="label">{{m.kind | escape}}</p>
 <h1>{{m.title | escape}}</h1>
-<p class="lead">{{m.text | escape}}</p>
+<p>{{m.text | escape}}</p>
 <div class="links"><a href="{{m.url}}">Open the map ↗</a>
 {% if m.story %}<a href="{{m.story}}">Project story ↗</a>{% endif %}
 {% if m.code %}<a href="{{m.code}}">{{m.code_label | default: "Project repository"}} ↗</a>{% endif %}</div>

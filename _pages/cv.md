@@ -10,10 +10,10 @@ redirect_from:
 <h1>Curriculum vitae</h1>
 <p class="lead">Qianheng (Joshua) Zhang · Geography, UW–Madison</p>
 <p class="contact print-only">{{ site.author.email | escape }} · {{ site.url }} · {{ site.author.orcid }}</p>
-<div class="links"><a href="/publications/">Publications</a><a href="/talks/">Talks</a><a href="https://www.linkedin.com/in/qianheng-zhang/">LinkedIn ↗</a><a href="mailto:{{site.author.email}}">Email</a></div>
+<div class="links"><a href="https://www.linkedin.com/in/qianheng-zhang/">LinkedIn ↗</a><a href="mailto:{{site.author.email}}">Email</a></div>
 <section><h2>Education</h2>
 <p><b>PhD in Geography</b> · University of Wisconsin–Madison, in progress<br>Advisor · Song Gao</p>
-<p><b>MS in Computer Sciences</b> · University of Wisconsin–Madison, 2026</p>
+<p><b>MS in Computer Sciences</b> · University of Wisconsin–Madison, December 2026</p>
 <p><b>MS in Cartography and Geographic Information Systems</b> · University of Wisconsin–Madison, 2025<br><a href="https://digital.library.wisc.edu/1793/95184">Thesis on urban coyote ecology in Los Angeles</a></p>
 <p><b>BA in Geography (Data Science)</b> · University of Washington, Seattle, 2023</p></section>
 <section class="flows"><h2>Selected experience</h2>

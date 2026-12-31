@@ -5,7 +5,7 @@ permalink: /publications/
 title: "Research & publications"
 ---
 <p class="contact print-only print-head">Qianheng (Joshua) Zhang · {{ site.url }}/publications/</p>
-{% include sec-demo.html %}
+<h1>Research &amp; publications</h1>
 <div id="papers">
 <div class="filter" hidden><label for="query">Find a publication</label> <input type="search" placeholder="Title, author, venue or year" id="query"> <output for="query" id="count"></output><p id="no-works" hidden>No matches. Try a surname, a year or a shorter phrase.</p></div>
 <p class="print-key">† Equal contribution</p>
@@ -28,7 +28,8 @@ title: "Research & publications"
 {% if p.preprint %}<a href="{{ p.preprint }}">{{p.version_label | default: 'Preprint'}} ↗</a>{% endif %}
 {% if detail %}<a href="{{detail.url}}.html">Details →</a>{% endif %}
 {% if p.code %}<a href="{{ p.code | escape }}">{{ p.code_label | default: 'Model code' | escape }} ↗</a>{% endif %}
-{% if p.dataset %}<a href="{{ p.dataset | escape }}">Data ↗</a>{% endif %}{{ map_links }}</div>{% endif %}
+{% if p.dataset %}<a href="{{ p.dataset | escape }}">Data ↗</a>{% endif %}
+{% if p.id == "zhang2026sec" %}<a href="/sec-demo/">Interactive demo →</a>{% endif %}{{ map_links }}</div>{% endif %}
 {% include citation-controls.html work=p %}</div>
 </article>
 {% endfor %}

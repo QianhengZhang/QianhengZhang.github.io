@@ -1,4 +1,8 @@
 (() => {
+  if (['#sec-demo', '#sec-examples'].includes(location.hash)) {
+    location.replace('/sec-demo/' + location.hash);
+    return;
+  }
   const query = document.getElementById('query');
   const entries = [...document.querySelectorAll('.work')];
   const fold = s => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
