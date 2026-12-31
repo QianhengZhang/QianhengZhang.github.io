@@ -24,8 +24,8 @@
 {% if page.layout == "research-note" %}{% include citation-meta.html work=paper %}{% endif %}
 <meta property="og:title" content="{{ page.title | escape }}">
 <meta property="og:image" content="{{ site.url }}/images/atlas/{% if page.layout == 'cartography' %}{{ project.image }}{% else %}madison{% endif %}.webp">
-<link rel="stylesheet" href="/assets/field.css">
-{% if page.permalink == "/publications/" or page.permalink == "/sec-demo/" %}<link rel="stylesheet" href="/assets/sec-demo.css">{% endif %}
+<link rel="stylesheet" href="/assets/field.css?v={{ site.time | date: '%s' }}">
+{% if page.permalink == "/publications/" or page.permalink == "/sec-demo/" %}<link rel="stylesheet" href="/assets/sec-demo.css?v={{ site.time | date: '%s' }}">{% endif %}
 </head>
 <body>
 <a href="#content" class="skip">Skip to content</a>
