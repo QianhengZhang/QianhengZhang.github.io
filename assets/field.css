@@ -198,3 +198,161 @@ main:has(.print-head) .lead{display:none}
 .off-map-home{display:inline-block;padding:8px 0;font:24px/1.3 Georgia,'Times New Roman',serif}
 .off-map .links{margin-top:6px}
 .off-map .links a{padding:10px 0}
+
+/* Field notes, screen edition: typography and spacing carry the hierarchy.
+   Keep the atlas illustrations, print layout, and all research content intact. */
+@media screen {
+  :root {
+    --ink: #20332f;
+    --teal: #125a56;
+    --accent: #963c25;
+    --line: #d3dbd5;
+    --paper: #fcfbf8;
+    --muted: #4d5d56;
+    --measure: 66ch;
+    font-size: 17px;
+    line-height: 1.62;
+  }
+  body { width: min(1120px, calc(100% - 72px)); }
+
+  /* A quiet cartographic signature, not a fixed background behind every paper. */
+  body::before { content: none; }
+  body:has(.hero)::before {
+    content: "";
+    position: absolute;
+    inset: 92px 0 auto 0;
+    height: 560px;
+    background-size: min(760px, 92vw) auto;
+    background-position: -320px -140px;
+    opacity: .028;
+  }
+
+  header {
+    padding: 14px 0;
+    margin-bottom: 40px;
+    border-color: var(--line);
+    gap: 14px 28px;
+  }
+  .brand { font-size: 21px; letter-spacing: -.025em; }
+  nav { gap: 26px; }
+  nav a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    border-bottom: 2px solid transparent;
+    padding: 5px 2px 3px;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+  nav a[aria-current="page"] {
+    color: var(--teal);
+    border-bottom-color: var(--teal);
+    text-decoration: none;
+  }
+  nav a:hover { color: var(--teal); text-decoration-thickness: 1px; }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+
+  h1,h2,h3 { letter-spacing: -.025em; font-weight: 400; }
+  h2 { font-size: clamp(1.8rem, 3.05vw, 2.25rem); }
+  h3,.work h2,.map h2 {
+    font-size: clamp(1.3rem, 2vw, 1.57rem);
+    line-height: 1.32;
+    text-wrap: pretty;
+  }
+  p { max-width: var(--measure); }
+  h3 a:hover,.work h2 a:hover,.map>a:first-child:hover h2,.map>a:first-child:hover h3 {
+    color: var(--teal);
+    text-decoration: underline;
+  }
+  .label {
+    font: 600 14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    letter-spacing: .01em;
+    text-transform: none;
+    color: var(--muted);
+  }
+  .id .label { color: var(--teal); }
+  .id { gap: 13px; margin-bottom: 16px; }
+  .id img { width: 76px; height: 76px; object-fit: cover; }
+  .hero,.research-hero { column-gap: clamp(30px, 5vw, 66px); }
+  .hero h1 {
+    font-size: clamp(2.25rem, 9.8cqi, 3.1rem);
+    line-height: 1.12;
+    text-wrap: pretty;
+  }
+  .hero h1 em { font-size: .65em; font-style: normal; color: var(--muted); }
+  .hero .lead { margin: 17px 0 2px; font-size: clamp(1.3rem, 2.15vw, 1.55rem); }
+  .bio p { margin: 12px 0; }
+  .bio .links { margin-top: 17px; gap: 8px 20px; }
+  .hero .plate { align-self: center; }
+  .plate svg { outline: none; border: 1px solid var(--line); border-radius: 3px; }
+  .plate figcaption { margin-top: 11px; color: var(--muted); }
+
+  section { margin-top: 46px; padding-top: 21px; border-color: var(--line); }
+  .section-title,.cv h2,.highlights h2 { margin-bottom: 16px; }
+  .section-title>a,.links a { line-height: 1.45; }
+  .section-title>a { font-size: 15px; }
+  .row,.work,.highlights li {
+    border-color: var(--line);
+    padding: 20px 0;
+    gap: 7px 22px;
+  }
+  .row {
+    grid-template-columns: minmax(118px, 15%) minmax(0,1fr) minmax(140px, 21%);
+    align-items: baseline;
+  }
+  .work { grid-template-columns: minmax(100px, 13%) minmax(0,1fr); align-items: baseline; }
+  .row p,.work p,.map p { margin-top: 5px; font-size: 16px; color: var(--muted); line-height: 1.55; }
+  .row small,.work small { color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .work small { margin-top: 8px; }
+  .work .label { font-variant-numeric: tabular-nums; text-transform: capitalize; }
+  .work:target { border-top-color: var(--teal); }
+  .highlights li { grid-template-columns: minmax(118px, 15%) minmax(0,1fr); }
+  .highlights time { font-variant-numeric: tabular-nums; }
+  .highlights li:last-child { padding-bottom: 0; }
+  .gallery { margin-top: 20px; gap: 30px clamp(22px, 3.7vw, 52px); }
+  .map-cover { padding: 0; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 13px; }
+  .map a:is(:hover,:focus-visible) .map-cover { box-shadow: none; border-color: var(--teal); }
+  .map-note { display: inline-block; padding-block: 7px; }
+  .detail .reading-note {
+    background: #f0f4ee;
+    border-left: 2px solid var(--teal);
+  }
+
+  .cite summary { min-height: 36px; display: list-item; padding-block: 7px; }
+  .cite-controls button { border-color: var(--line); border-radius: 4px; min-height: 44px; }
+  .cite-controls button:hover { border-color: var(--teal); }
+  .talk-head { margin-bottom: 18px; }
+  .cv section { margin: 30px 0; }
+  .cv p { margin-bottom: 16px; }
+  footer { margin-top: 54px; padding: 22px 0 34px; border-color: var(--line); color: var(--muted); }
+
+  @media (max-width: 860px) {
+    body { width: calc(100% - 44px); }
+    body:has(.hero)::before { content: none; }
+    header { margin-bottom: 32px; }
+    .hero h1 { font-size: clamp(2.15rem, 8vw, 3.05rem); }
+    .hero .lead { margin-top: 14px; font-size: clamp(1.25rem, 4.5vw, 1.55rem); }
+    .hero .plate { margin: 22px auto 18px; width: 100%; }
+    .row,.work,.highlights li { grid-template-columns: minmax(0,1fr); padding: 16px 0; gap: 6px; }
+    .row small { text-align: left; }
+    section { margin-top: 36px; padding-top: 18px; }
+    .gallery { gap: 28px 4%; }
+  }
+
+  @media (max-width: 650px) {
+    :root { font-size: 16px; }
+    body { width: calc(100% - 32px); }
+    header { padding: 12px 0 7px; gap: 5px; margin-bottom: 26px; }
+    nav { width: 100%; justify-content: space-between; gap: 4px; }
+    nav a { padding-inline: 4px; font-size: 15px; }
+    .id img { width: 64px; height: 64px; }
+    .id { margin-bottom: 14px; }
+    .label { font-size: 14px; }
+    .section-title { gap: 7px 10px; }
+    .section-title>a { font-size: 14px; }
+    .hero .plate figcaption { font-size: 11px; }
+    .links a { padding-block: 4px; }
+    footer { gap: 12px; }
+  }
+}

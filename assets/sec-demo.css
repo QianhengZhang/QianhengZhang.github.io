@@ -110,3 +110,63 @@
     .example-view iframe {aspect-ratio:5/3}
   }
 }
+
+/* Give the interactive research figure the same quiet visual system. */
+@media screen {
+  .research-hero { margin-bottom: 23px; border-color: var(--line); }
+  .research-intro h1 { font-size: clamp(2.4rem, 4.4vw, 3.45rem); line-height: 1.08; }
+  .research-intro .lead { margin-top: 14px; }
+  .research-intro .links { margin-top: 12px; }
+  .sec-story { margin-top: 21px; padding-top: 16px; }
+  .sec-story .label { color: var(--accent); }
+  .sec-frame,.example-view { margin: 0; outline: none; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+  .sec-models button { padding-inline: 15px; }
+  .sec-models button:first-child { border-radius: 4px 0 0 4px; }
+  .sec-models button:last-child { border-radius: 0 4px 4px 0; }
+  .sec-playback:not([hidden]) { gap: 12px; margin-top: 14px; }
+  .sec-figure figcaption { font-size: 12px; }
+  #sec-examples { margin-top: 22px; }
+  #sec-examples>summary { padding-block: 14px; font-size: clamp(1.2rem, 2.2vw, 1.45rem); }
+  .example-source pre { background: var(--paper); }
+  #papers {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 10px 16px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  #papers .filter:not([hidden]) {
+    display: grid;
+    grid-template-columns: max-content minmax(120px, 1fr) max-content;
+    align-items: center;
+    max-width: 700px;
+    gap: 7px 12px;
+    min-width: 0;
+  }
+  #papers label { font-weight: 600; }
+  #papers input {
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #798781;
+    border-radius: 4px;
+  }
+  #count { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted); }
+  #no-works { grid-column: 1/-1; margin: 0; color: var(--muted); }
+  #papers .print-key { justify-self: end; }
+  @media (max-width: 900px) {
+    .research-intro h1 { font-size: clamp(2.25rem, 7vw, 3rem); }
+    .research-intro .lead { font-size: 1.2rem; }
+    .sec-story { margin-top: 18px; padding-top: 12px; }
+    .sec-figure { margin-top: 18px; }
+    #papers { grid-template-columns: minmax(0,1fr); gap: 8px; }
+    #papers .print-key { justify-self: start; }
+  }
+  @media (max-width: 580px) {
+    #papers .filter:not([hidden]) { grid-template-columns: minmax(0,1fr) auto; gap: 6px 8px; }
+    #papers label { grid-column: 1/-1; }
+    #count { font-size: 14px; }
+  }
+}
